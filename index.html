@@ -24,8 +24,7 @@
   var ua = navigator.userAgent || "";
   var isIOS = /iPhone|iPad|iPod/i.test(ua);
   var isAndroid = /Android/i.test(ua);
-  if (isIOS) { location.replace(APP_STORE); }
-  else if (isAndroid) { location.replace(PLAY_STORE); }
+  window.__store = isIOS ? APP_STORE : (isAndroid ? PLAY_STORE : null);
 </script>
 </head>
 <body>
@@ -48,6 +47,11 @@
     document.getElementById("btn-ios").textContent = "Descargar en App Store";
     document.getElementById("btn-android").textContent = "Descargar en Google Play";
     document.getElementById("small").textContent = "Descarga gratuita";
+  }
+</script>
+<script>
+  if (window.__store) {
+    setTimeout(function(){ window.location.href = window.__store; }, 900);
   }
 </script>
 </body>
