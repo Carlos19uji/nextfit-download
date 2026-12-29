@@ -24,7 +24,9 @@
   var ua = navigator.userAgent || "";
   var isIOS = /iPhone|iPad|iPod/i.test(ua);
   var isAndroid = /Android/i.test(ua);
-  window.__store = isIOS ? APP_STORE : (isAndroid ? PLAY_STORE : null);
+  var isTikTok = /musical_ly|BytedanceWebview|TikTok/i.test(ua);
+  window.__tiktokIOS = isTikTok && isIOS;
+  window.__store = window.__tiktokIOS ? null : (isIOS ? APP_STORE : (isAndroid ? PLAY_STORE : null));
 </script>
 </head>
 <body>
@@ -35,6 +37,10 @@
   <a class="btn" id="btn-ios" href="https://apps.apple.com/app/nextfit/id6843042489">Download on the App Store</a>
   <a class="btn secondary" id="btn-android" href="https://play.google.com/store/apps/details?id=com.carlosrmuji.nextfit">Get it on Google Play</a>
   <p class="small" id="small">Free download</p>
+  <div id="tiktok-help" style="display:none;margin-top:22px;background:#1d2126;border-radius:14px;padding:18px;text-align:left">
+    <div style="font-size:34px;text-align:right;line-height:1">↗</div>
+    <p id="tiktok-text" style="font-size:17px;line-height:1.5">Tap <b>•••</b> at the top right and choose <b>Open in browser</b> to download NextFit from the App Store.</p>
+  </div>
 </main>
 <script>
   var params = new URLSearchParams(location.search);
@@ -47,9 +53,14 @@
     document.getElementById("btn-ios").textContent = "Descargar en App Store";
     document.getElementById("btn-android").textContent = "Descargar en Google Play";
     document.getElementById("small").textContent = "Descarga gratuita";
+    document.getElementById("tiktok-text").innerHTML = "Toca <b>•••</b> arriba a la derecha y elige <b>Abrir en navegador</b> para descargar NextFit desde la App Store.";
   }
 </script>
 <script>
+  if (window.__tiktokIOS) {
+    document.getElementById("tiktok-help").style.display = "block";
+    document.getElementById("btn-android").style.display = "none";
+  }
   if (window.__store) {
     setTimeout(function(){ window.location.href = window.__store; }, 900);
   }
