@@ -37,9 +37,12 @@
   <a class="btn" id="btn-ios" href="https://apps.apple.com/app/nextfit/id6843042489">Download on the App Store</a>
   <a class="btn secondary" id="btn-android" href="https://play.google.com/store/apps/details?id=com.carlosrmuji.nextfit">Get it on Google Play</a>
   <p class="small" id="small">Free download</p>
-  <div id="tiktok-help" style="display:none;margin-top:22px;background:#1d2126;border-radius:14px;padding:18px;text-align:left">
-    <div style="font-size:34px;text-align:right;line-height:1">↗</div>
-    <p id="tiktok-text" style="font-size:17px;line-height:1.5">Tap <b>•••</b> at the top right and choose <b>Open in browser</b> to download NextFit from the App Store.</p>
+  <div id="tiktok-help" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:24px;z-index:10">
+    <div style="background:#1d2126;border-radius:18px;padding:24px;max-width:380px;text-align:center">
+      <div style="font-size:34px;line-height:1;margin-bottom:12px">↗</div>
+      <p id="tiktok-text" style="font-size:17px;line-height:1.5">Tap <b>•••</b> at the top right and choose <b>Open in browser</b> to download NextFit from the App Store.</p>
+      <button id="tiktok-close" style="margin-top:18px;background:#2ee06f;color:#06280f;font-weight:700;font-size:16px;border:0;padding:13px 28px;border-radius:12px">OK</button>
+    </div>
   </div>
 </main>
 <script>
@@ -58,8 +61,13 @@
 </script>
 <script>
   if (window.__tiktokIOS) {
-    document.getElementById("tiktok-help").style.display = "block";
-    document.getElementById("btn-android").style.display = "none";
+    document.getElementById("btn-ios").addEventListener("click", function(e){
+      e.preventDefault();
+      document.getElementById("tiktok-help").style.display = "flex";
+    });
+    document.getElementById("tiktok-close").addEventListener("click", function(){
+      document.getElementById("tiktok-help").style.display = "none";
+    });
   }
   if (window.__store) {
     setTimeout(function(){ window.location.href = window.__store; }, 900);
